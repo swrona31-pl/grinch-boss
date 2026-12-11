@@ -1,0 +1,70 @@
+# ============================================================
+#  GrinchBoss - configuration
+#  Everything is editable. Reload with /grinchboss reload
+# ============================================================
+
+boss:
+  # Display name shown above the mob and on the boss bar.
+  # Supports MiniMessage colors, e.g. <green>, <bold>, <gradient:green:dark_green>
+  name: "<bold><green>The Grinch</green></bold>"
+  # Max health (1 heart = 2). 300 = 150 hearts.
+  health: 300.0
+  # Movement speed multiplier (1.0 = normal zombie).
+  speed: 1.3
+  # Base melee damage dealt by the boss.
+  damage: 7.0
+  # Burns in daylight? Grinch hates sunlight anyway, keep false.
+  burns-in-daylight: false
+
+bossbar:
+  color: GREEN        # BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW
+  style: SEGMENTED_10 # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+  # Range (in blocks) within which players see the boss bar.
+  view-distance: 60
+
+phases:
+  # Health percentage (0.0 - 1.0) at which the Grinch enrages.
+  enrage-at: 0.5
+  enrage-speed: 1.7
+  enrage-message: "<bold><red>Grinch wpadł w ŚWIĄTECZNY SZAŁ!</red></bold>"
+
+abilities:
+  # How often (in ticks, 20 = 1s) the ability loop runs.
+  interval-ticks: 100
+  present-bomb:
+    enabled: true
+    # Throws an explosive "present" at a random nearby player.
+    damage: 6.0
+    knockback: 1.5
+    radius: 25
+  summon-max:
+    enabled: true
+    # Summons wolves ("Max") to fight for the Grinch.
+    amount: 3
+    max-alive: 6
+    radius: 20
+  steal:
+    enabled: true
+    # Grinch pulls a random player toward him ("steals" them).
+    radius: 25
+
+rewards:
+  # Broadcast the top-damage player on death.
+  announce-top-damager: true
+  top-damager-message: "<gold>%player% zadał najwięcej obrażeń Grinchowi i zgarnia nagrodę!</gold>"
+  # Commands run by console on death. Placeholders: %killer%, %top%
+  death-commands:
+    - "give %top% diamond 16"
+    # - "eco give %top% 5000"
+  # Items dropped at the boss location on death.
+  drops:
+    - DIAMOND_BLOCK 2
+    - EMERALD 32
+    - GOLDEN_APPLE 8
+
+messages:
+  spawn: "<green>Grinch pojawił się, aby ukraść Święta!</green>"
+  death: "<green>Grinch został pokonany! Święta uratowane!</green>"
+  already-alive: "<red>Grinch już grasuje na serwerze!</red>"
+  not-alive: "<red>Żaden Grinch nie jest aktywny.</red>"
+  reloaded: "<green>Konfiguracja przeładowana.</green>"

@@ -1,0 +1,16 @@
+name: GrinchBoss
+version: 1.0.0
+main: pl.polarny.grinchboss.GrinchBossPlugin
+api-version: '1.20'
+author: xPolarnyy
+description: Seasonal custom boss - The Grinch. Fully configurable.
+commands:
+  grinchboss:
+    description: Manage the Grinch boss
+    usage: /grinchboss <spawn|killall|reload>
+    aliases: [gboss, grinch]
+    permission: grinchboss.admin
+permissions:
+  grinchboss.admin:
+    description: Allows managing the Grinch boss
+    default: op
