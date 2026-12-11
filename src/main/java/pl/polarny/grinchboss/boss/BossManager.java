@@ -85,11 +85,9 @@ public class BossManager {
             zombie.setShouldBurnInDay(cfg.getBoolean("boss.burns-in-daylight", false));
             zombie.setBaby(false);
 
-            // Max health (deprecated but stable across all versions).
             zombie.setMaxHealth(maxHealth);
             zombie.setHealth(maxHealth);
 
-            // Grinch look: green leather armour.
             dressGrinch(zombie);
 
             zombie.getPersistentDataContainer().set(bossKey, PersistentDataType.BYTE, (byte) 1);
@@ -99,7 +97,6 @@ public class BossManager {
 
         this.boss = z;
 
-        // Boss bar.
         this.bossBar = BossBar.bossBar(
                 z.customName() == null ? Component.text("The Grinch") : z.customName(),
                 1.0f,
@@ -119,10 +116,9 @@ public class BossManager {
         if (eq == null) return;
         eq.setHelmet(dyed(Material.LEATHER_HELMET, Color.GREEN));
         eq.setChestplate(dyed(Material.LEATHER_CHESTPLATE, Color.fromRGB(0x2E8B57)));
-        eq.setLeggings(dyed(Material.LEATHER_LEGGINGS, Color.RED));   // santa-stolen pants
+        eq.setLeggings(dyed(Material.LEATHER_LEGGINGS, Color.RED));
         eq.setBoots(dyed(Material.LEATHER_BOOTS, Color.GREEN));
         eq.setItemInMainHand(new ItemStack(Material.STICK));
-        // Don't drop the costume as loot.
         eq.setHelmetDropChance(0f);
         eq.setChestplateDropChance(0f);
         eq.setLeggingsDropChance(0f);
@@ -140,7 +136,6 @@ public class BossManager {
     }
 
     private void applySpeed(Zombie z, double multiplier) {
-        // Potion-based speed keeps us off the churning Attribute enum.
         int amp = Math.max(0, (int) Math.round((multiplier - 1.0) / 0.2) - 1);
         z.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, amp, true, false));
     }
@@ -167,7 +162,6 @@ public class BossManager {
         if (pool.isEmpty()) return;
 
         Collections.shuffle(pool);
-        // When enraged, the Grinch fires two abilities per cycle.
         int casts = enraged ? Math.min(2, pool.size()) : 1;
         for (int i = 0; i < casts; i++) {
             pool.get(i).run();
@@ -242,17 +236,15 @@ public class BossManager {
                 .setY(0.3).normalize().multiply(1.6);
         target.setVelocity(pull);
         target.getWorld().playSound(target.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 0.7f);
-        target.sendMessage(plugin.render("<green>Grinch ściąga cię do siebie!</green>"));
+        target.sendMessage(plugin.render("<green>Grinch sciaga cie do siebie!</green>"));
     }
 
     // -------------------------------------------------------------- damage
 
-    /** Called from the listener when a player damages the boss. */
     public void recordDamage(Player player, double amount) {
         damageDealt.merge(player.getUniqueId(), amount, Double::sum);
     }
 
-    /** Called next tick after the boss takes damage, to refresh bar + enrage. */
     public void onBossDamaged() {
         if (!isAlive()) return;
         refreshBossBar();
@@ -267,7 +259,6 @@ public class BossManager {
         enraged = true;
         var cfg = plugin.getConfig();
         applySpeed(boss, cfg.getDouble("phases.enrage-speed", 1.7));
-        boss.addPotionEffect(new PotionEffect(PotionEffectType.INCREASE_DAMAGE, Integer.MAX_VALUE, 0, true, false));
         boss.getWorld().playSound(boss.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.5f, 1.2f);
         Bukkit.getServer().sendMessage(plugin.render(cfg.getString("phases.enrage-message", "")));
         if (bossBar != null) {
@@ -305,7 +296,6 @@ public class BossManager {
 
     // --------------------------------------------------------------- death
 
-    /** Called from the listener on the boss's death. Handles rewards + cleanup. */
     public void onBossDeath() {
         var cfg = plugin.getConfig();
         Location loc = boss != null ? boss.getLocation() : null;
@@ -396,7 +386,6 @@ public class BossManager {
     }
 
     // ---------------------------------------------------------- bar parsing
-    // (helpers below)
 
     private BossBar.Color parseColor(String s) {
         try {
